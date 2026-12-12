@@ -1,0 +1,71 @@
+:root {
+  /* Galleto's Motorsport - Identidad de marca */
+  --brand-black: #000000;
+  --brand-graphite: #2D2D2D;
+  --brand-blue: #3533CD;
+  --brand-sky: #52A0CC;
+  --brand-yellow: #EFB417;
+  --brand-pink: #FF0073;
+  --brand-cream: #EAE4D9;
+  --brand-white: #FFFFFF;
+
+  /* Superficies */
+  --background: #101010;
+  --surface: #181818;
+  --surface-secondary: #222222;
+  --border-color: #333333;
+
+  /* Textos */
+  --text-primary: #FFFFFF;
+  --text-secondary: #BDBDBD;
+
+  /* Tipografías provisionales */
+  --font-heading: 'Arial Black', sans-serif;
+  --font-body: Arial, sans-serif;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.p-component {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+}

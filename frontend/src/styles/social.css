@@ -1,0 +1,91 @@
+/* =====================================
+   GALLETO'S MOTORSPORT
+   REDES SOCIALES
+===================================== */
+
+.social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.social-links .social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
+  background: #181818;
+  border: 1px solid var(--brand-pink);
+  border-radius: 6px;
+
+  color: var(--brand-white);
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.social-links .social-link .pi {
+  font-size: 25px;
+  line-height: 1;
+}
+
+/* Efecto al pasar el cursor */
+
+.social-links .social-link:hover {
+  background: var(--brand-pink);
+  color: var(--brand-black);
+  border-color: var(--brand-pink);
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(255, 0, 115, 0.35);
+}
+
+/* Accesibilidad */
+
+.social-links .social-link:focus-visible {
+  outline: 2px solid var(--brand-sky);
+  outline-offset: 4px;
+}
+
+/* Footer */
+
+.footer-brand .social-links {
+  margin-top: 24px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .social-links {
+    gap: 12px;
+  }
+
+  .social-links .social-link {
+    width: 48px;
+    height: 48px;
+  }
+
+  .social-links .social-link .pi {
+    font-size: 22px;
+  }
+}
+
+/* Reducir animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+  .social-links .social-link {
+    transition: none;
+  }
+
+  .social-links .social-link:hover {
+    transform: none;
+  }
+}

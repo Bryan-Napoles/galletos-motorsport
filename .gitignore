@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Compilaciones
+dist/
+build/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Entorno de desarrollo
+.vscode/
+.idea/
+coverage/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.local
+
+# Archivos generados por herramientas de modernización
+.github/modernize/

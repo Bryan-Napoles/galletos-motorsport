@@ -1,0 +1,235 @@
+/* =====================================
+   CATEGORÍAS POR VEHÍCULO
+===================================== */
+
+.vehicle-categories-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.category-brand {
+  display: block;
+  color: var(--category-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.vehicle-categories-grid .category-card {
+  padding: 24px;
+}
+
+.vehicle-categories-grid h3 {
+  font-size: clamp(20px, 1.8vw, 28px);
+}
+
+/* =====================================
+   CATEGORÍAS POR PRODUCTO
+===================================== */
+
+.product-categories {
+  margin-top: 80px;
+}
+
+.product-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-category-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 100px;
+  padding: 24px;
+  background: linear-gradient(
+    135deg,
+    #222222,
+    #141414
+  );
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--brand-pink);
+  border-radius: 4px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.product-category-card i:first-child {
+  font-size: 32px;
+  color: var(--brand-pink);
+  flex-shrink: 0;
+}
+
+.product-category-card span {
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.product-category-card i:last-child {
+  color: var(--brand-yellow);
+  font-size: 16px;
+}
+
+.product-category-card:hover {
+  background: var(--surface-secondary);
+  border-color: var(--brand-pink);
+  transform: translateY(-4px);
+}
+
+.product-category-card:focus-visible {
+  outline: 3px solid var(--brand-sky);
+  outline-offset: 4px;
+}
+
+/* =====================================
+   SECCIÓN DE REDES SOCIALES
+===================================== */
+
+.home-social {
+  background: #080808;
+  border-top: 2px solid var(--brand-pink);
+}
+
+.home-social-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+  min-height: 380px;
+}
+
+.home-social-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px 48px;
+}
+
+.home-social-content h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.5vw, 52px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.home-social-content h2 span {
+  display: block;
+  color: var(--brand-pink);
+}
+
+.home-social-content p {
+  max-width: 480px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 30px;
+}
+
+/* Panel visual fucsia */
+
+.home-social-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      transparent 0,
+      transparent 40px,
+      rgba(0, 0, 0, 0.07) 40px,
+      rgba(0, 0, 0, 0.07) 65px
+    ),
+    var(--brand-pink);
+  color: var(--brand-black);
+}
+
+.social-hashtag {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 900;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.home-social-visual strong {
+  font-size: clamp(16px, 2vw, 26px);
+  letter-spacing: 4px;
+}
+
+.social-signature {
+  border-top: 2px solid var(--brand-black);
+  padding-top: 16px;
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+  .vehicle-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .home-social-container {
+    grid-template-columns: 1fr;
+  }
+
+  .home-social-content {
+    padding: 48px 24px;
+  }
+
+  .home-social-visual {
+    min-height: 250px;
+  }
+
+  .product-categories {
+    margin-top: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vehicle-categories-grid,
+  .product-categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-category-card {
+    min-height: 85px;
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-category-card {
+    transition: none;
+  }
+
+  .product-category-card:hover {
+    transform: none;
+  }
+}
