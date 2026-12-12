@@ -3,6 +3,18 @@
    IDENTIDAD DE MARCA
 ===================================== */
 
+@font-face {
+  font-family: 'Urban Black';
+  src: url('../assets/fonts/Urban Black.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Urban Retro';
+  src: url('../assets/fonts/UrbanRetro.otf') format('opentype');
+  font-display: swap;
+}
+
 .brand-identity {
   display: inline-flex;
   align-items: center;
@@ -15,27 +27,27 @@
 /* Insignia */
 
 .brand-insignia {
-  width: 80px;
-  height: 80px;
+  width: 145px;
+  height: 58px;
   flex-shrink: 0;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   transition: transform 0.3s ease;
 }
 
 .brand-insignia::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 8px;
-  box-shadow: 0 0 18px rgba(255, 0, 115, 0.22);
-  pointer-events: none;
+  content: none;
 }
 
 .brand-identity .brand-identity-logo {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 8px;
+  position: relative;
+  z-index: 1;
 }
 
 .brand-identity:hover .brand-insignia {
@@ -98,6 +110,13 @@
   padding: 4px 0;
 }
 
+.brand-identity--navbar .brand-identity-name {
+  font-family: 'Urban Retro', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
 /* Variante Footer */
 
 .brand-identity--footer {
@@ -106,8 +125,8 @@
 }
 
 .brand-identity--footer .brand-insignia {
-  width: 120px;
-  height: 120px;
+  width: 195px;
+  height: 76px;
 }
 
 .brand-identity--footer .brand-identity-name {
@@ -135,8 +154,8 @@
   }
 
   .brand-identity--navbar .brand-insignia {
-    width: 60px;
-    height: 60px;
+    width: 130px;
+    height: 52px;
   }
 
   .brand-identity-name {
@@ -154,8 +173,8 @@
   }
 
   .brand-identity--footer .brand-insignia {
-    width: 90px;
-    height: 90px;
+    width: 155px;
+    height: 60px;
   }
 
   .brand-identity--footer .brand-identity-name {

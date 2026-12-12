@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-import logo from '../../../assets/logos/galletos-logo.svg';
+import logo from '../../../assets/logos/galletos-logo-sin-fondo.svg';
 import { business } from '../../../config/business';
 
 export default function HeroSection() {

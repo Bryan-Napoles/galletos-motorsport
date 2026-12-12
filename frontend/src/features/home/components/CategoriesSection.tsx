@@ -1,9 +1,20 @@
 import { Link } from 'react-router';
 
+import combiImage from '../../../assets/icons/Combi.png';
+import golfGtiImage from '../../../assets/icons/Volkswagen-Golf- GTI.png';
+import urbanImage from '../../../assets/icons/Urban.png';
+import vochoImage from '../../../assets/icons/Volkswagen-Vocho-Amarillo.png';
 import {
   vehicleCategories,
   productCategories,
 } from '../../../config/catalog';
+
+const vehicleImages = {
+  combis: combiImage,
+  urvans: urbanImage,
+  vochos: vochoImage,
+  otros: golfGtiImage,
+} as const;
 
 export default function CategoriesSection() {
   return (
@@ -60,9 +71,10 @@ export default function CategoriesSection() {
             </div>
 
             <div className="category-icon">
-              <i
-                className={category.icon}
-                aria-hidden="true"
+              <img
+                src={vehicleImages[category.id]}
+                alt={category.name}
+                className="category-vehicle-image"
               />
             </div>
 
