@@ -4,6 +4,7 @@ import PublicLayout from '../../layouts/PublicLayout';
 import AdminLayout from '../../layouts/AdminLayout';
 
 import HomePage from '../../features/home/HomePage';
+import CatalogPage from '../../features/catalog/CatalogPage';
 import PlaceholderPage from '../../components/common/PlaceholderPage';
 
 export default function AppRouter() {
@@ -18,12 +19,7 @@ export default function AppRouter() {
 
         <Route
           path="catalogo"
-          element={
-            <PlaceholderPage
-              title="Catálogo"
-              description="Explora nuestra mercancía y piezas automotrices."
-            />
-          }
+          element={<CatalogPage />}
         />
 
         <Route
