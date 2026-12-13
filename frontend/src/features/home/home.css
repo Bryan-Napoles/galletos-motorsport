@@ -225,32 +225,78 @@
 .brand-strip {
   background: var(--brand-yellow);
   color: var(--brand-black);
-  padding: 18px 24px;
+  padding: 20px 0;
+  overflow: hidden;
 }
 
 .brand-strip-content {
-  max-width: 1440px;
-  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  width: 100%;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 16px 30px;
+  overflow: hidden;
+}
+
+.brand-strip-track {
+  display: flex;
+  width: max-content;
+  animation: brand-strip-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.brand-strip-group {
+  display: flex;
+  flex: none;
+  min-width: 100vw;
+  align-items: center;
+  justify-content: space-around;
+  gap: 56px;
+  padding-right: 56px;
 }
 
 .brand-strip-item {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
+  gap: 14px;
+  font-family: 'Urban Black', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
 }
 
 .brand-strip-item i {
-  font-size: 11px;
+  font-size: 12px;
+}
+
+@keyframes brand-strip-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-strip-content {
+    justify-content: center;
+  }
+
+  .brand-strip-track {
+    width: 100%;
+    animation: none;
+    justify-content: center;
+  }
+
+  .brand-strip-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 28px;
+    padding-right: 0;
+  }
+
+  .brand-strip-group[aria-hidden='true'] {
+    display: none;
+  }
 }
 
 /* =====================================
@@ -489,12 +535,17 @@
     max-width: 300px;
   }
 
-  .brand-strip-content {
-    justify-content: center;
+  .brand-strip-item {
+    font-size: 16px;
   }
 
-  .brand-strip-item {
-    font-size: 13px;
+  .brand-strip-group {
+    gap: 40px;
+    padding-right: 40px;
+  }
+
+  .brand-strip-track {
+    animation-duration: 24s;
   }
 
   .home-categories {
@@ -610,9 +661,12 @@
     border-color 0.25s ease;
 }
 
-.product-category-card i:first-child {
-  font-size: 28px;
-  color: var(--brand-pink);
+.product-category-image {
+  display: block;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  object-fit: contain;
 }
 
 .product-category-card span {
@@ -689,10 +743,16 @@
 }
 
 .home-social-content h2 {
-  font-size: clamp(30px, 4vw, 56px);
+  font-family: 'Urban Black', sans-serif;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(32px, 4.2vw, 60px);
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.1;
   margin: 20px 0;
+  transform: scaleX(1.08);
+  transform-origin: left center;
 }
 
 .home-social-content h2 span {
