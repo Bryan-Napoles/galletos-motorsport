@@ -58,10 +58,12 @@
     transform 0.25s ease;
 }
 
-.product-category-card i:first-child {
-  font-size: 32px;
-  color: var(--brand-pink);
-  flex-shrink: 0;
+.product-category-image {
+  display: block;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  object-fit: contain;
 }
 
 .product-category-card span {
@@ -116,12 +118,16 @@
 }
 
 .home-social-content h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(30px, 3.5vw, 52px);
-  font-weight: 900;
+  font-family: 'Urban Black', sans-serif;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(32px, 4.2vw, 60px);
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.1;
   margin: 20px 0;
+  transform: scaleX(1.08);
+  transform-origin: left center;
 }
 
 .home-social-content h2 span {

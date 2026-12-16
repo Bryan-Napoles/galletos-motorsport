@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import logo from '../../assets/logos/galletos-logo.svg';
+import logo from '../../assets/logos/combis-logo.svg';
 
 interface BrandIdentityProps {
   variant?: 'navbar' | 'footer';

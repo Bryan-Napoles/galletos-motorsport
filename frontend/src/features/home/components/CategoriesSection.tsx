@@ -1,9 +1,35 @@
 import { Link } from 'react-router';
 
+import combiImage from '../../../assets/icons/Combi.png';
+import accessoriesImage from '../../../assets/icons/accesorios.png';
+import defensesImage from '../../../assets/icons/Defensa.png';
+import golfGtiImage from '../../../assets/icons/Volkswagen-Golf- GTI.png';
+import otherProductsImage from '../../../assets/icons/otros-productos.png';
+import partsImage from '../../../assets/icons/Refacciones.png';
+import rimsImage from '../../../assets/icons/rines.png';
+import spoilersImage from '../../../assets/icons/Spoilers.png';
+import urbanImage from '../../../assets/icons/Urban.png';
+import vochoImage from '../../../assets/icons/Volkswagen-Vocho-Amarillo.png';
 import {
   vehicleCategories,
   productCategories,
 } from '../../../config/catalog';
+
+const vehicleImages = {
+  combis: combiImage,
+  urvans: urbanImage,
+  vochos: vochoImage,
+  otros: golfGtiImage,
+} as const;
+
+const productImages = {
+  refacciones: partsImage,
+  rines: rimsImage,
+  spoilers: spoilersImage,
+  defensas: defensesImage,
+  accesorios: accessoriesImage,
+  otros: otherProductsImage,
+} as const;
 
 export default function CategoriesSection() {
   return (
@@ -60,9 +86,10 @@ export default function CategoriesSection() {
             </div>
 
             <div className="category-icon">
-              <i
-                className={category.icon}
-                aria-hidden="true"
+              <img
+                src={vehicleImages[category.id]}
+                alt={category.name}
+                className="category-vehicle-image"
               />
             </div>
 
@@ -115,9 +142,11 @@ export default function CategoriesSection() {
               className="product-category-card"
             >
 
-              <i
-                className={category.icon}
+              <img
+                src={productImages[category.id]}
+                alt=""
                 aria-hidden="true"
+                className="product-category-image"
               />
 
               <span>{category.name}</span>
