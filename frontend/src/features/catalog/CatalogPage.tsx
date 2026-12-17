@@ -1,22 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { business } from '../../config/business';
 import {
   productCategories,
   vehicleCategories,
 } from '../../config/catalog';
-import { catalogProducts } from './catalogProducts';
+import { productService } from '../../services/product.service';
+import ProductCard from '../products/components/ProductCard';
+import type { Availability, SortOrder } from '../products/productQuery';
 
 import './catalog.css';
-
-type SortOrder = 'featured' | 'price-asc' | 'price-desc';
-
-const currencyFormatter = new Intl.NumberFormat('es-MX', {
-  style: 'currency',
-  currency: 'MXN',
-  maximumFractionDigits: 0,
-});
 
 export default function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -24,53 +17,21 @@ export default function CatalogPage() {
   const [sortOrder, setSortOrder] = useState<SortOrder>('featured');
   const selectedCategory = searchParams.get('categoria') ?? 'todos';
   const selectedVehicle = searchParams.get('vehiculo') ?? 'todos';
-  const whatsappNumber = business.contact.whatsapp.replace(/\D/g, '');
+  const availabilityParam = searchParams.get('disponibilidad');
+  const selectedAvailability: Availability =
+    availabilityParam === 'available' || availabilityParam === 'unavailable'
+      ? availabilityParam
+      : 'todos';
 
-  const visibleProducts = useMemo(() => {
-    const normalizedSearch = searchTerm.trim().toLocaleLowerCase('es-MX');
+  const visibleProducts = useMemo(() => productService.list({
+    search: searchTerm,
+    category: selectedCategory,
+    vehicle: selectedVehicle,
+    availability: selectedAvailability,
+    sortOrder,
+  }), [searchTerm, selectedCategory, selectedVehicle, selectedAvailability, sortOrder]);
 
-    return catalogProducts
-      .filter((product) => {
-        const category = productCategories.find(
-          (item) => item.id === product.category,
-        );
-        const searchableText = [
-          product.name,
-          product.description,
-          category?.name ?? '',
-          ...product.vehicles.map(
-            (vehicleId) =>
-              vehicleCategories.find((vehicle) => vehicle.id === vehicleId)
-                ?.name ?? '',
-          ),
-        ]
-          .join(' ')
-          .toLocaleLowerCase('es-MX');
-
-        return (
-          (selectedCategory === 'todos' ||
-            product.category === selectedCategory) &&
-          (selectedVehicle === 'todos' ||
-            product.vehicles.some(
-              (vehicleId) => vehicleId === selectedVehicle,
-            )) &&
-          (!normalizedSearch || searchableText.includes(normalizedSearch))
-        );
-      })
-      .sort((first, second) => {
-        if (sortOrder === 'price-asc') {
-          return first.price - second.price;
-        }
-
-        if (sortOrder === 'price-desc') {
-          return second.price - first.price;
-        }
-
-        return 0;
-      });
-  }, [searchTerm, selectedCategory, selectedVehicle, sortOrder]);
-
-  const updateFilter = (key: 'categoria' | 'vehiculo', value: string) => {
+  const updateFilter = (key: 'categoria' | 'vehiculo' | 'disponibilidad', value: string) => {
     const nextParams = new URLSearchParams(searchParams);
 
     if (value === 'todos') {
@@ -88,17 +49,8 @@ export default function CatalogPage() {
     setSearchParams({});
   };
 
-  const getWhatsAppUrl = (productName: string) => {
-    if (!whatsappNumber) {
-      return undefined;
-    }
-
-    const message = `Hola, me interesa ${productName}. ¿Me pueden compartir disponibilidad y precio vigente?`;
-    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-  };
-
   return (
-    <main className="catalog-page">
+    <section className="catalog-page" aria-label="Catálogo">
       <header className="catalog-hero">
         <span className="catalog-eyebrow">GALLETO'S MOTORSPORT · CATÁLOGO</span>
         <h1>
@@ -115,7 +67,7 @@ export default function CatalogPage() {
         <div className="catalog-demo-notice" role="note">
           <i className="pi pi-info-circle" aria-hidden="true" />
           <span>
-            Catálogo de muestra: productos, imágenes y precios son referenciales.
+            Catálogo de muestra: productos, ilustraciones, precios y existencias son referenciales.
             No se realizan compras en línea.
           </span>
         </div>
@@ -128,7 +80,7 @@ export default function CatalogPage() {
               type="search"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Buscar pieza o vehículo"
+              placeholder="Buscar pieza, vehículo o SKU"
             />
           </label>
 
@@ -161,6 +113,18 @@ export default function CatalogPage() {
                   {vehicle.name}
                 </option>
               ))}
+            </select>
+          </label>
+
+          <label className="catalog-select">
+            <span className="sr-only">Filtrar por disponibilidad</span>
+            <select
+              value={selectedAvailability}
+              onChange={(event) => updateFilter('disponibilidad', event.target.value)}
+            >
+              <option value="todos">Todas las existencias</option>
+              <option value="available">Disponible</option>
+              <option value="unavailable">Agotado</option>
             </select>
           </label>
 
@@ -199,70 +163,9 @@ export default function CatalogPage() {
 
         {visibleProducts.length > 0 ? (
           <div className="catalog-grid">
-            {visibleProducts.map((product) => {
-              const category = productCategories.find(
-                (item) => item.id === product.category,
-              );
-              const compatibleVehicles = product.vehicles
-                .map(
-                  (vehicleId) =>
-                    vehicleCategories.find(
-                      (vehicle) => vehicle.id === vehicleId,
-                    )?.name,
-                )
-                .filter(Boolean)
-                .join(', ');
-              const whatsappUrl = getWhatsAppUrl(product.name);
-
-              return (
-                <article className="catalog-card" key={product.id}>
-                  <div className="catalog-card-image">
-                    <img src={product.image} alt={product.name} loading="lazy" />
-                    <span className="catalog-card-category">
-                      {category?.name}
-                    </span>
-                  </div>
-
-                  <div className="catalog-card-body">
-                    <p className="catalog-card-vehicle">
-                      <i className="pi pi-car" aria-hidden="true" />
-                      Compatible con: {compatibleVehicles}
-                    </p>
-                    <h2>{product.name}</h2>
-                    <p className="catalog-card-description">
-                      {product.description}
-                    </p>
-
-                    <div className="catalog-card-price">
-                      <span>Precio de referencia</span>
-                      <strong>{currencyFormatter.format(product.price)}</strong>
-                    </div>
-
-                    {whatsappUrl ? (
-                      <a
-                        className="catalog-whatsapp-button"
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i className="pi pi-whatsapp" aria-hidden="true" />
-                        Preguntar por esta pieza
-                      </a>
-                    ) : (
-                      <button
-                        className="catalog-whatsapp-button"
-                        type="button"
-                        disabled
-                        title="Agrega el WhatsApp del negocio para activar las consultas."
-                      >
-                        <i className="pi pi-whatsapp" aria-hidden="true" />
-                        WhatsApp pendiente
-                      </button>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+            {visibleProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
         ) : (
           <div className="catalog-empty">
@@ -275,6 +178,6 @@ export default function CatalogPage() {
           </div>
         )}
       </section>
-    </main>
+    </section>
   );
 }

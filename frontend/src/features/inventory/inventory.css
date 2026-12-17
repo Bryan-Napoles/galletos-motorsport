@@ -1,0 +1,351 @@
+/* =====================================
+   CONTENEDOR
+===================================== */
+
+.inventory-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.inventory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.inventory-header h1 {
+  margin: 0 0 8px;
+  color: var(--brand-white);
+  font-size: clamp(26px, 4vw, 38px);
+}
+
+.inventory-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* =====================================
+   BOTÓN NUEVO PRODUCTO
+===================================== */
+
+.inventory-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 46px;
+  padding: 12px 18px;
+
+  border: 1px solid var(--brand-pink);
+  background: var(--brand-pink);
+  color: var(--brand-black);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.inventory-primary-button:hover {
+  background: transparent;
+  color: var(--brand-pink);
+}
+
+/* =====================================
+   FILTROS
+===================================== */
+
+.inventory-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 20px;
+
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+}
+
+.inventory-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.inventory-filter label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inventory-filter .p-inputtext,
+.inventory-filter .p-dropdown {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+
+  border-color: var(--border-color);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--brand-white);
+
+  font-size: 13px;
+}
+
+.inventory-filter .p-dropdown-label {
+  font-size: 13px;
+}
+
+.inventory-filter .p-inputtext:hover,
+.inventory-filter .p-dropdown:hover {
+  border-color: var(--brand-pink);
+}
+
+.inventory-filter .p-inputtext:focus,
+.inventory-filter .p-dropdown.p-focus {
+  border-color: var(--brand-pink);
+  box-shadow: 0 0 0 2px rgba(255, 0, 115, 0.15);
+}
+
+/* =====================================
+   RESULTADOS DE BÚSQUEDA
+===================================== */
+
+.inventory-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.inventory-results button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-pink);
+
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =====================================
+   TABLA DE PRODUCTOS
+===================================== */
+
+.inventory-table-panel {
+  min-width: 0;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+}
+
+.inventory-table .p-datatable-wrapper {
+  overflow-x: auto;
+}
+
+.inventory-table .p-datatable-thead > tr > th {
+  padding: 16px;
+  border-color: var(--border-color);
+  background: var(--surface-secondary);
+  color: var(--brand-white);
+  font-size: 13px;
+}
+
+.inventory-table .p-datatable-tbody > tr {
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: background 0.2s ease;
+}
+
+.inventory-table .p-datatable-tbody > tr:hover {
+  background: var(--surface-secondary);
+}
+
+.inventory-table .p-datatable-tbody > tr > td {
+  padding: 16px;
+  border-color: var(--border-color);
+  font-size: 13px;
+}
+
+/* =====================================
+   INFORMACIÓN DEL PRODUCTO
+===================================== */
+
+.inventory-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inventory-product img,
+.inventory-no-image {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  padding: 6px;
+
+  border: 1px solid var(--border-color);
+  background: var(--background);
+  object-fit: contain;
+}
+
+.inventory-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inventory-product > div:not(.inventory-no-image) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.inventory-product strong {
+  color: var(--brand-white);
+  font-size: 13px;
+}
+
+.inventory-product span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.inventory-price {
+  color: var(--brand-yellow);
+  white-space: nowrap;
+}
+
+.inventory-table .p-tag {
+  padding: 6px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* =====================================
+   PRODUCTOS DESTACADOS
+===================================== */
+
+.inventory-featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inventory-featured .pi-star-fill {
+  color: var(--brand-yellow);
+}
+
+.inventory-featured .pi-star {
+  color: var(--text-secondary);
+}
+
+/* =====================================
+   ACCIONES
+===================================== */
+
+.inventory-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid var(--brand-pink);
+  border-radius: 4px;
+  color: var(--brand-pink);
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.inventory-edit-button:hover {
+  background: var(--brand-pink);
+  color: var(--brand-black);
+}
+
+/* =====================================
+   PAGINACIÓN
+===================================== */
+
+.inventory-table .p-paginator {
+  flex-wrap: wrap;
+  gap: 4px;
+
+  padding: 14px;
+
+  border: 0;
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.inventory-table .p-paginator-page.p-highlight {
+  background: var(--brand-pink);
+  color: var(--brand-black);
+}
+
+.inventory-table .p-paginator-current {
+  font-size: 12px;
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+.inventory-edit-button:focus-visible,
+.inventory-primary-button:focus-visible,
+.inventory-results button:focus-visible {
+  outline: 2px solid var(--brand-sky);
+  outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVO
+===================================== */
+
+@media (max-width: 1200px) {
+  .inventory-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .inventory-filters {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .inventory-primary-button {
+    width: 100%;
+  }
+
+  .inventory-table .p-datatable-tbody > tr > td {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inventory-primary-button,
+  .inventory-edit-button,
+  .inventory-table .p-datatable-tbody > tr {
+    transition: none;
+  }
+}

@@ -1,17 +1,28 @@
 import { Routes, Route } from 'react-router';
 
+// Layouts
 import PublicLayout from '../../layouts/PublicLayout';
 import AdminLayout from '../../layouts/AdminLayout';
 
+// Vistas públicas
 import HomePage from '../../features/home/HomePage';
 import CatalogPage from '../../features/catalog/CatalogPage';
+
+// Vistas administrativas
+import DashboardPage from '../../features/dashboard/DashboardPage';
+import InventoryPage from '../../features/inventory/InventoryPage';
+import ProductFormPage from '../../features/products/ProductFormPage';
+
+// Componentes comunes
 import PlaceholderPage from '../../components/common/PlaceholderPage';
 
 export default function AppRouter() {
   return (
     <Routes>
 
-      {/* Rutas públicas */}
+      {/* =====================================
+          RUTAS PÚBLICAS
+      ===================================== */}
 
       <Route element={<PublicLayout />}>
 
@@ -64,7 +75,9 @@ export default function AppRouter() {
 
       </Route>
 
-      {/* Inicio de sesión */}
+      {/* =====================================
+          INICIO DE SESIÓN
+      ===================================== */}
 
       <Route
         path="/admin/login"
@@ -76,59 +89,58 @@ export default function AppRouter() {
         }
       />
 
-      {/* Rutas administrativas */}
+      {/* =====================================
+          RUTAS ADMINISTRATIVAS
+      ===================================== */}
 
       <Route path="/admin" element={<AdminLayout />}>
 
+        {/* Dashboard */}
+
         <Route
           index
-          element={
-            <PlaceholderPage
-              title="Dashboard"
-              description="Resumen general del negocio."
-            />
-          }
+          element={<DashboardPage />}
         />
+
+        {/* Gestión de productos */}
 
         <Route
           path="productos"
           element={
-            <PlaceholderPage
-              title="Productos"
-              description="Administra el catálogo de mercancía."
+            <InventoryPage
+              key="productos"
+              mode="products"
             />
           }
         />
+
+        {/* Registro de productos */}
 
         <Route
           path="productos/nuevo"
-          element={
-            <PlaceholderPage
-              title="Nuevo producto"
-              description="Registra nueva mercancía."
-            />
-          }
+          element={<ProductFormPage />}
         />
+
+        {/* Edición de productos */}
 
         <Route
           path="productos/:id/editar"
-          element={
-            <PlaceholderPage
-              title="Editar producto"
-              description="Actualiza la información del producto."
-            />
-          }
+          element={<ProductFormPage />}
         />
+
+        {/* Control de inventario */}
 
         <Route
           path="inventario"
           element={
-            <PlaceholderPage
-              title="Inventario"
-              description="Controla las existencias de tus productos."
+            <InventoryPage
+              key="inventario"
+              mode="inventory"
             />
           }
         />
+
+        {/* Categorías */}
 
         <Route
           path="categorias"
@@ -140,6 +152,8 @@ export default function AppRouter() {
           }
         />
 
+        {/* Promociones */}
+
         <Route
           path="promociones"
           element={
@@ -150,6 +164,8 @@ export default function AppRouter() {
           }
         />
 
+        {/* Configuración */}
+
         <Route
           path="configuracion"
           element={
@@ -159,6 +175,8 @@ export default function AppRouter() {
             />
           }
         />
+
+        {/* Vista administrativa no encontrada */}
 
         <Route
           path="*"

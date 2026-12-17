@@ -1,0 +1,515 @@
+/* =====================================
+   FORMULARIO DE PRODUCTOS
+===================================== */
+
+.product-form-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.product-form-header h1 {
+  margin: 16px 0 8px;
+  color: var(--brand-white);
+  font-size: clamp(26px, 4vw, 38px);
+}
+
+.product-form-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.product-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-pink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.product-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =====================================
+   PANELES
+===================================== */
+
+.product-form-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+}
+
+.product-form-panel h2 {
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--brand-white);
+  font-size: 20px;
+}
+
+/* =====================================
+   DISTRIBUCIÓN DEL FORMULARIO
+===================================== */
+
+.product-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.product-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.product-form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.product-form-field label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =====================================
+   COMPONENTES PRIMEREACT
+===================================== */
+
+.product-form-field .p-inputtext,
+.product-form-field .p-dropdown,
+.product-form-field .p-multiselect,
+.product-form-field .p-inputnumber {
+  width: 100%;
+  min-width: 0;
+}
+
+.product-form-field .p-inputtext,
+.product-form-field .p-dropdown,
+.product-form-field .p-multiselect {
+  min-height: 46px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--brand-white);
+  font-size: 14px;
+}
+
+.product-form-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.product-form-field .p-inputtext:enabled:focus,
+.product-form-field .p-dropdown.p-focus,
+.product-form-field .p-multiselect.p-focus {
+  border-color: var(--brand-pink);
+  box-shadow: 0 0 0 2px rgba(255, 0, 115, 0.12);
+}
+
+/* =====================================
+   VISIBILIDAD
+===================================== */
+
+.product-form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 0;
+}
+
+.product-form-checkbox label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.product-form-checkbox strong {
+  color: var(--brand-white);
+  font-size: 14px;
+}
+
+.product-form-checkbox span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.product-form-checkbox .p-checkbox-box {
+  border-color: var(--border-color);
+  background: var(--background);
+}
+
+.product-form-checkbox .p-checkbox.p-highlight .p-checkbox-box,
+.product-form-checkbox .p-checkbox-box.p-highlight {
+  border-color: var(--brand-pink);
+  background: var(--brand-pink);
+}
+
+/* =====================================
+   VALIDACIONES
+===================================== */
+
+.product-form-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-left: 3px solid #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  font-size: 14px;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.product-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.product-form-cancel,
+.product-form-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.product-form-cancel {
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.product-form-save {
+  border: 1px solid var(--brand-pink);
+  background: var(--brand-pink);
+  color: var(--brand-black);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.product-form-save:hover {
+  background: transparent;
+  color: var(--brand-pink);
+}
+
+.product-form-save:focus-visible,
+.product-form-cancel:focus-visible {
+  outline: 2px solid var(--brand-sky);
+  outline-offset: 2px;
+}
+
+/* =====================================
+   RESPONSIVO
+===================================== */
+
+@media (max-width: 600px) {
+  .product-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .product-form-panel {
+    padding: 16px;
+  }
+
+  .product-form-actions {
+    flex-direction: column;
+  }
+
+  .product-form-cancel,
+  .product-form-save {
+    width: 100%;
+  }
+}
+
+/* =====================================
+   SKU AUTOMÁTICO
+===================================== */
+
+.product-sku-label {
+  margin-left: 10px;
+  color: var(--brand-pink);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.product-sku-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 46px;
+  padding: 0 14px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--surface-secondary);
+}
+
+.product-sku-wrapper > .pi-barcode {
+  color: var(--brand-pink);
+  font-size: 20px;
+}
+
+.product-sku-wrapper > .pi-lock {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.product-sku-wrapper .product-sku-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  cursor: default;
+}
+
+.product-sku-wrapper .product-sku-input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.product-form-hint {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   DROPDOWNS PERSONALIZADOS
+===================================== */
+
+.product-form-field .p-dropdown,
+.product-form-field .p-multiselect {
+  min-height: 50px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+
+  background: var(--background);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Texto seleccionado */
+
+.product-form-field .p-dropdown-label,
+.product-form-field .p-multiselect-label {
+  display: flex;
+  align-items: center;
+
+  padding: 14px 16px;
+
+  border: none;
+  background: transparent;
+  color: var(--brand-white);
+
+  font-size: 14px;
+}
+
+/* Placeholder */
+
+.product-form-field .p-dropdown-label.p-placeholder,
+.product-form-field .p-multiselect-label.p-placeholder {
+  color: #888888;
+}
+
+/* Flechas */
+
+.product-form-field .p-dropdown-trigger,
+.product-form-field .p-multiselect-trigger {
+  width: 48px;
+  color: var(--brand-pink);
+}
+
+/* Hover */
+
+.product-form-field .p-dropdown:not(.p-disabled):hover,
+.product-form-field .p-multiselect:not(.p-disabled):hover {
+  border-color: var(--brand-pink);
+}
+
+/* Focus */
+
+.product-form-field .p-dropdown.p-focus,
+.product-form-field .p-multiselect.p-focus {
+  border-color: var(--brand-pink);
+  box-shadow: 0 0 0 3px rgba(255, 0, 115, 0.10);
+}
+
+/* =====================================
+   PANEL DESPLEGABLE
+===================================== */
+
+.gm-product-dropdown-panel,
+.gm-product-multiselect-panel {
+  overflow: hidden;
+
+  border: 1px solid var(--brand-pink);
+  border-radius: 4px;
+
+  background: var(--surface);
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.gm-product-dropdown-panel .p-dropdown-items,
+.gm-product-multiselect-panel .p-multiselect-items {
+  padding: 6px;
+  background: var(--surface);
+}
+
+/* =====================================
+   OPCIONES
+===================================== */
+
+.gm-product-dropdown-panel .p-dropdown-item,
+.gm-product-multiselect-panel .p-multiselect-item {
+  min-height: 44px;
+  margin: 3px 0;
+  padding: 12px 14px;
+
+  border-left: 3px solid transparent;
+  border-radius: 2px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Hover y navegación por teclado */
+
+.gm-product-dropdown-panel .p-dropdown-item:not(.p-highlight):hover,
+.gm-product-dropdown-panel .p-dropdown-item.p-focus,
+.gm-product-multiselect-panel .p-multiselect-item:not(.p-highlight):hover,
+.gm-product-multiselect-panel .p-multiselect-item.p-focus {
+  background: var(--surface-secondary);
+  color: var(--brand-white);
+}
+
+/* Opción seleccionada */
+
+.gm-product-dropdown-panel .p-dropdown-item.p-highlight,
+.gm-product-multiselect-panel .p-multiselect-item.p-highlight {
+  border-left-color: var(--brand-pink);
+  background: rgba(255, 0, 115, 0.14);
+  color: var(--brand-pink);
+  font-weight: 800;
+}
+
+/* =====================================
+   MULTISELECT
+===================================== */
+
+.product-form-field .p-multiselect-label {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.product-form-field .p-multiselect-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0;
+  padding: 7px 10px;
+
+  border: 1px solid rgba(255, 0, 115, 0.4);
+  border-radius: 4px;
+
+  background: rgba(255, 0, 115, 0.12);
+  color: var(--brand-pink);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-form-field .p-multiselect-token-icon {
+  color: var(--brand-pink);
+  cursor: pointer;
+}
+
+/* Encabezado del multiselect */
+
+.gm-product-multiselect-panel .p-multiselect-header {
+  padding: 14px;
+
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface-secondary);
+}
+
+/* Checkbox de las opciones */
+
+.gm-product-multiselect-panel .p-checkbox-box {
+  border-color: var(--border-color);
+  background: var(--background);
+}
+
+.gm-product-multiselect-panel .p-checkbox.p-highlight .p-checkbox-box,
+.gm-product-multiselect-panel .p-checkbox-box.p-highlight {
+  border-color: var(--brand-pink);
+  background: var(--brand-pink);
+}
+
+.gm-product-multiselect-panel .p-checkbox-icon {
+  color: var(--brand-black);
+}
+
+.gm-product-multiselect-panel .p-multiselect-close {
+  color: var(--brand-pink);
+}
+
+/* =====================================
+   REDUCCIÓN DE MOVIMIENTO
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-form-field .p-dropdown,
+  .product-form-field .p-multiselect,
+  .gm-product-dropdown-panel .p-dropdown-item,
+  .gm-product-multiselect-panel .p-multiselect-item {
+    transition: none;
+  }
+}

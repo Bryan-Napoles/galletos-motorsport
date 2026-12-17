@@ -1,0 +1,330 @@
+/* =====================================
+   LAYOUT ADMINISTRATIVO
+===================================== */
+
+.gm-admin {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar content";
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+/* =====================================
+   MENÚ LATERAL
+===================================== */
+
+.gm-admin-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 100dvh;
+  min-width: 0;
+
+  overflow-y: auto;
+
+  padding: 24px 16px;
+  border-right: 1px solid var(--border-color);
+
+  background: var(--surface);
+}
+
+/* =====================================
+   IDENTIDAD VISUAL
+===================================== */
+
+.gm-admin-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  margin-bottom: 28px;
+  padding: 12px 12px 26px;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+.gm-admin-brand strong {
+  color: var(--brand-pink);
+  font-family: 'Urban Black', var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.gm-admin-brand span {
+  color: var(--brand-white);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+/* =====================================
+   NAVEGACIÓN
+===================================== */
+
+.gm-admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gm-admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-height: 50px;
+  padding: 14px 16px;
+
+  border-left: 3px solid transparent;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gm-admin-nav-link i {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.gm-admin-nav-link:hover {
+  background: var(--surface-secondary);
+  color: var(--brand-white);
+}
+
+.gm-admin-nav-link.active {
+  border-left-color: var(--brand-pink);
+  background: rgba(255, 0, 115, 0.12);
+  color: var(--brand-pink);
+}
+
+/* =====================================
+   ENCABEZADO SUPERIOR
+===================================== */
+
+.gm-admin-header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  min-height: 76px;
+  padding: 16px 28px;
+
+  border-bottom: 2px solid var(--brand-pink);
+
+  background: var(--surface);
+}
+
+.gm-admin-header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--brand-white);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* =====================================
+   BOTÓN VER SITIO WEB
+===================================== */
+
+.gm-admin-public-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 40px;
+  padding: 10px 14px;
+
+  border: 1px solid var(--brand-pink);
+
+  background: transparent;
+  color: var(--brand-pink);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.gm-admin-public-link:hover {
+  background: var(--brand-pink);
+  color: var(--brand-black);
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+.gm-admin-content {
+  grid-area: content;
+  min-width: 0;
+  padding: 32px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(53, 51, 205, 0.08),
+      transparent 50%
+    ),
+    var(--background);
+}
+
+/* =====================================
+   PIE DEL MENÚ
+===================================== */
+
+.gm-admin-sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: auto;
+  padding: 22px 8px 0;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.gm-admin-sidebar-footer i {
+  color: var(--brand-sky);
+}
+
+/* =====================================
+   MENÚ PARA DISPOSITIVOS MÓVILES
+===================================== */
+
+.gm-admin-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  border: 1px solid var(--border-color);
+
+  background: transparent;
+  color: var(--brand-pink);
+
+  cursor: pointer;
+}
+
+.gm-admin-menu-toggle i {
+  font-size: 20px;
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+.gm-admin-nav-link:focus-visible,
+.gm-admin-public-link:focus-visible,
+.gm-admin-menu-toggle:focus-visible {
+  outline: 2px solid var(--brand-sky);
+  outline-offset: 2px;
+}
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 900px) {
+
+  .gm-admin {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "content";
+  }
+
+  .gm-admin-sidebar {
+    position: static;
+    display: none;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .gm-admin-sidebar.is-open {
+    display: flex;
+  }
+
+  .gm-admin-menu-toggle {
+    display: inline-flex;
+  }
+
+  .gm-admin-header {
+    min-height: 64px;
+    padding: 12px 18px;
+  }
+
+  .gm-admin-content {
+    padding: 24px;
+  }
+
+  .gm-admin-sidebar-footer {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .gm-admin-header {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .gm-admin-header-title {
+    font-size: 13px;
+  }
+
+  .gm-admin-public-link {
+    gap: 6px;
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .gm-admin-content {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gm-admin-nav-link,
+  .gm-admin-public-link {
+    transition: none;
+  }
+}

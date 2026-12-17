@@ -1,0 +1,301 @@
+/* =====================================
+   TARJETA DEL PRODUCTO
+===================================== */
+
+.catalog-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-bottom: 3px solid var(--brand-pink);
+  background: linear-gradient(145deg, #1d1d1d, #111);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.catalog-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-pink);
+}
+
+/* =====================================
+   IMAGEN DEL PRODUCTO
+===================================== */
+
+.catalog-card-image {
+  position: relative;
+  display: grid;
+  height: 240px;
+  flex-shrink: 0;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(53, 51, 205, 0.14),
+      transparent 70%
+    ),
+    #101010;
+}
+
+.catalog-card-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 38px 18px 18px;
+  object-fit: contain;
+}
+
+/* =====================================
+   ETIQUETA DE CATEGORÍA
+===================================== */
+
+.catalog-card-category {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 7px 10px;
+  background: var(--brand-pink);
+  color: var(--brand-white);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =====================================
+   CONTENIDO DEL PRODUCTO
+===================================== */
+
+.catalog-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.catalog-card-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--brand-sky);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.catalog-card-vehicle i {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.catalog-card-body h2 {
+  margin: 0 0 10px;
+  color: var(--brand-white);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.catalog-card-description {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   DISPONIBILIDAD
+===================================== */
+
+.catalog-card-stock.p-tag {
+  margin: 0 0 14px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =====================================
+   PRECIO
+===================================== */
+
+.catalog-card-price {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.catalog-card-price span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.catalog-card-price strong {
+  color: var(--brand-yellow);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* =====================================
+   ACCIONES DEL PRODUCTO
+===================================== */
+
+.catalog-card-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+/* =====================================
+   BOTÓN VER DETALLES
+===================================== */
+
+.catalog-detail-button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--brand-pink);
+  background: transparent;
+  color: var(--brand-pink);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.catalog-detail-button:hover {
+  background: var(--brand-pink);
+  color: var(--brand-black);
+}
+
+.catalog-detail-button i {
+  font-size: 14px;
+}
+
+/* =====================================
+   BOTÓN DE WHATSAPP
+===================================== */
+
+.catalog-whatsapp-button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #25d366;
+  background: #25d366;
+  color: #07140b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.catalog-whatsapp-button:hover:not(:disabled) {
+  background: transparent;
+  color: #66e58e;
+}
+
+.catalog-whatsapp-button:disabled {
+  border-color: #42644e;
+  background: #263b2d;
+  color: #c2d4c7;
+  cursor: not-allowed;
+}
+
+.catalog-whatsapp-button i {
+  font-size: 18px;
+}
+
+/* =====================================
+   PRODUCTO SIN IMAGEN
+===================================== */
+
+.catalog-card-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.catalog-card-placeholder i {
+  font-size: 40px;
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+.catalog-detail-button:focus-visible,
+.catalog-whatsapp-button:focus-visible {
+  outline: 2px solid var(--brand-sky);
+  outline-offset: 2px;
+}
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 600px) {
+  .catalog-card-image {
+    height: 220px;
+  }
+
+  .catalog-card-body {
+    padding: 16px;
+  }
+
+  .catalog-card-body h2 {
+    font-size: 18px;
+  }
+
+  .catalog-card-price strong {
+    font-size: 24px;
+  }
+}
+
+/* =====================================
+   REDUCCIÓN DE MOVIMIENTO
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-card,
+  .catalog-detail-button,
+  .catalog-whatsapp-button {
+    transition: none;
+  }
+
+  .catalog-card:hover {
+    transform: none;
+  }
+}

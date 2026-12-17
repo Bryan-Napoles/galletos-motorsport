@@ -10,12 +10,12 @@ export const business = {
   description:
     'Refacciones, rines, spoilers, defensas y accesorios automotrices para Combis, Urvans, Vochos y otros vehículos.',
 
-  contact: {
-    whatsapp: '',
-    phone: '',
-    email: '',
-    address: '',
-  },
+contact: {
+  whatsapp: '525547880442',
+  phone: '',
+  email: '',
+  address: '',
+},
 
   businessHours: {
     days: 'Lunes a viernes',
