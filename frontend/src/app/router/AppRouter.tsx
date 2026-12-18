@@ -1,5 +1,8 @@
 import { Routes, Route } from 'react-router';
 
+// Control de transiciones y scroll
+import RouteEffects from './RouteEffects';
+
 // Layouts
 import PublicLayout from '../../layouts/PublicLayout';
 import AdminLayout from '../../layouts/AdminLayout';
@@ -24,7 +27,14 @@ export default function AppRouter() {
           RUTAS PÚBLICAS
       ===================================== */}
 
-      <Route element={<PublicLayout />}>
+      <Route
+        element={
+          <>
+            <RouteEffects />
+            <PublicLayout />
+          </>
+        }
+      >
 
         <Route index element={<HomePage />} />
 

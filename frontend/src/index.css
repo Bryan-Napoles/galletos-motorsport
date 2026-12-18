@@ -69,3 +69,50 @@ img {
   background: var(--brand-yellow);
   color: var(--brand-black);
 }
+/* =====================================
+   GLOBAL URBAN PAGE TRANSITION
+===================================== */
+
+.route-intro {
+  position: fixed;
+  inset: -15% -25%;
+  z-index: 9999;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    #090909 0%,
+    #090909 87%,
+    #3533CD 87%,
+    #3533CD 96%,
+    #FF0073 96%,
+    #FF0073 98%,
+    #EFB417 98%
+  );
+
+  animation: urban-page-intro 1.25s
+    cubic-bezier(0.77, 0, 0.175, 1)
+    both;
+}
+
+@keyframes urban-page-intro {
+  0% {
+    transform: translateX(0) skewX(-12deg);
+    visibility: visible;
+  }
+
+  15% {
+    transform: translateX(0) skewX(-12deg);
+  }
+
+  100% {
+    transform: translateX(-120%) skewX(-12deg);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-intro {
+    display: none;
+  }
+}
